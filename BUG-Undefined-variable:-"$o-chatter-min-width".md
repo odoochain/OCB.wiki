@@ -19,3 +19,7 @@
     - /mail_enterprise/static/src/widgets/form_renderer/form_renderer.scss
 ```
 说白了就是有两个文件form_renderer.scss和mail_enterprise.scss中的$o-chatter-min-width改为直接值就好了，先到这里，以后有问题再完美解决。
+
+## 插件
+
+https://www.jetbrains.com/help/pycharm/transpiling-sass-less-and-scss-to-css.html#ws_sass_less_scss_example_scss
