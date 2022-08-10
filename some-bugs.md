@@ -20,6 +20,11 @@ odoo-dev odoo.addons.base.models.ir_cron: Starting job `Calendar: Event Reminder
 2022-08-09 22:04:00,393 3460 ERROR odoo-dev InAppNotification: HTTPConnectionPool(host='192.168.1.139', port=8080): Max retries exceeded with url: /app_notification/send (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x00000207128B9090>, 'Connection to 192.168.1.139 timed out. (connect timeout=180)'))
 2022-08-09 22:04:00,400 3460 INFO odoo-dev odoo.addons.base.models.ir_cron: Job `Emipro: Request In App Notification` done.
 
+
+### 第三个 
+
 2022-08-10 04:53:05,269 15072 INFO odoo-dev odoo.schema: Keep unexpected index res_users_log_create_uid_index on table res_users_log
 2022-08-10 04:53:05,269 15072 INFO odoo-dev odoo.schema: Keep unexpected index res_users_login_index on table res_users
 2022-08-10 04:53:05,270 15072 INFO odoo-dev odoo.schema: Keep unexpected index mail_message_subtype_id_index on table mail_message_subtype
+
+解决：重复安装了两个addons，一个是hr_ap*,一个是hr_holidays.另外app_common中将login设置为index，修改后既可以
