@@ -50,4 +50,17 @@ DETAIL:  Key (product_brand_id)=(2) is not present in table "common_product_bran
 psycopg2.errors.ForeignKeyViolation: insert or update on table "product_template" violates foreign key constraint "product_template_product_brand_id_fkey"
 DETAIL:  Key (product_brand_id)=(2) is not present in table "common_product_brand_ept".
 ```
-这个问题一看就是数据库关系问题,原因是st_ecommerce_theme和common_connector_library都继承了product_template，更重要的是前者调用的是product.brand表，引用了
+这个问题一看就是数据库关系问题,原因是st_ecommerce_theme和common_connector_library都继承了product_template，更重要的是前者调用的是product.brand表，需要重构。
+
+### 第五个
+
+```
+2022-08-11 22:47:51,912 15916 INFO odoo-dev odoo.modules.loading: Loading module queue_job (62/249)
+2022-08-11 22:47:53,074 15916 INFO odoo-dev odoo.addons.server_environment.server_env: not using server_environment_files for configuration, no directory found
+2022-08-11 22:47:53,075 15916 INFO odoo-dev odoo.addons.server_environment.server_env: `running_env` not found. Using default = `test`.
+2022-08-11 22:47:53,075 15916 INFO odoo-dev odoo.addons.server_environment.server_env: We strongly recommend against using the rc file but instead use an explicit config file or env variable.
+2022-08-11 22:47:53,603 15916 INFO odoo-dev odoo.modules.registry: module queue_job: creating or updating database tables
+2022-08-11 22:47:55,179 15916 INFO odoo-dev odoo.schema: Keep unexpected index mail_message_subtype_id_index on table mail_message_subtype
+2022-08-11 22:47:55,316 15916 INFO odoo-dev odoo.modules.loading: loading queue_job/security/security.xml
+```
+这个很有意思，看起来很严重呢。
