@@ -38,3 +38,16 @@ odoo-dev odoo.addons.base.models.ir_cron: Starting job `Calendar: Event Reminder
 ```
 
 解决：重复安装了两个addons，一个是hr_ap*,一个是hr_holidays.另外app_common中将login设置为index，修改后既可以
+
+### 第四个 
+
+```
+2022-08-11 09:37:11,653 35688 INFO odoo-dev odoo.modules.registry: module common_connector_library: creating or updating database tables
+2022-08-11 09:37:12,157 35688 ERROR odoo-dev odoo.sql_db: bad query: ALTER TABLE "product_template" ADD FOREIGN KEY ("product_brand_id") REFERENCES "common_product_brand_ept"("id") ON DELETE set null
+ERROR: insert or update on table "product_template" violates foreign key constraint "product_template_product_brand_id_fkey"
+DETAIL:  Key (product_brand_id)=(2) is not present in table "common_product_brand_ept".
+
+psycopg2.errors.ForeignKeyViolation: insert or update on table "product_template" violates foreign key constraint "product_template_product_brand_id_fkey"
+DETAIL:  Key (product_brand_id)=(2) is not present in table "common_product_brand_ept".
+```
+这个问题一看就是数据库关系问题,原因是st_ecommerce_theme和common_connector_library都继承了product_template，更重要的是前者调用的是product.brand表，引用了
