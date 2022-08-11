@@ -1,3 +1,4 @@
+```
 numexpr.utils: NumExpr defaulting to 4 threads.
 
 2022-08-09 22:03:37,786 3460 INFO odoo-dev odoo.addons.base.models.ir_cron: Job `Accrual Time Off: Updates the number of time off` done.
@@ -19,12 +20,21 @@ odoo-dev odoo.addons.base.models.ir_cron: Starting job `Calendar: Event Reminder
 2022-08-09 22:03:40,871 3460 INFO odoo-dev odoo.addons.base.models.ir_cron: Job `Calendar: Event Reminder` done.
 2022-08-09 22:04:00,393 3460 ERROR odoo-dev InAppNotification: HTTPConnectionPool(host='192.168.1.139', port=8080): Max retries exceeded with url: /app_notification/send (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x00000207128B9090>, 'Connection to 192.168.1.139 timed out. (connect timeout=180)'))
 2022-08-09 22:04:00,400 3460 INFO odoo-dev odoo.addons.base.models.ir_cron: Job `Emipro: Request In App Notification` done.
+2022-08-11 00:45:33,050 31636 INFO odoo-dev odoo.addons.base.models.ir_cron: Starting job `SMS: SMS Queue Manager`.
+2022-08-11 00:45:33,101 31636 INFO odoo-dev odoo.addons.base.models.ir_cron: Job `SMS: SMS Queue Manager` done.
+2022-08-11 00:45:38,500 31636 INFO odoo-dev werkzeug: 127.0.0.1 - - [11/Aug/2022 00:45:38] "POST /longpolling/poll HTTP/1.1" 200 - 38 0.316 50.150
+2022-08-11 00:45:39,123 31636 INFO odoo-dev werkzeug: 127.0.0.1 - - [11/Aug/2022 00:45:39] "POST /longpolling/poll HTTP/1.1" 200 - 9 0.009 50.027
+2022-08-11 00:45:39,500 31636 INFO odoo-dev werkzeug: 127.0.0.1 - - [11/Aug/2022 00:45:39] "POST /web/dataset/call_kw/queue.job.batch/search_read HTTP/1.1" 200 - 13 0.014 0.031
+2022-08-11 00:45:39,532 31636 INFO odoo-dev werkzeug: 127.0.0.1 - - [11/Aug/2022 00:45:39] "POST /longpolling/im_status HTTP/1.1" 200 - 21 0.040 0.032
+2022-08-11 00:45:51,179 31636 ERROR odoo-dev InAppNotification: HTTPConnectionPool(host='192.168.1.139', port=8080): Max retries exceeded with url: /app_notification/send (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000001D11DB5B8B0>, 'Connection to 192.168.1.139 timed out. (connect timeout=180)'))
 
-
+```
 ### 第三个 
-
+```
 2022-08-10 04:53:05,269 15072 INFO odoo-dev odoo.schema: Keep unexpected index res_users_log_create_uid_index on table res_users_log
 2022-08-10 04:53:05,269 15072 INFO odoo-dev odoo.schema: Keep unexpected index res_users_login_index on table res_users
-2022-08-10 04:53:05,270 15072 INFO odoo-dev odoo.schema: Keep unexpected index mail_message_subtype_id_index on table mail_message_subtype
+2022-08-10 07:16:50,434 1624 INFO odoo-dev odoo.schema: Keep unexpected index blog_tag_category_id_index on table blog_tag_category
+2022-08-10 07:12:21,546 1624 INFO odoo-dev odoo.schema: Keep unexpected index mail_message_subtype_id_index on table mail_message_subtype
+```
 
 解决：重复安装了两个addons，一个是hr_ap*,一个是hr_holidays.另外app_common中将login设置为index，修改后既可以
